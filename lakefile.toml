@@ -1,0 +1,25 @@
+name = "DeltaLean"
+defaultTargets = ["DeltaLean", "Audit"]
+
+[leanOptions]
+autoImplicit = false
+
+# Ironwood: the deployed halo2 verifier and its knowledge-soundness proofs, at origin/main of
+# 2026-11-09 (merge of PR #230). `DeltaLean.Halo2.Lookup` uses its field-generic grand-product
+# lemmas.
+[[require]]
+name = "Zcash"
+git = "https://github.com/zcash/ironwood"
+rev = "ab5d90f510a4d1bc9833c139600caeac4dbd19dd"
+
+# mathlib last, as in Ironwood's lakefile, so that its pins of the shared dependencies win.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "DeltaLean"
+
+[[lean_lib]]
+name = "Audit"
